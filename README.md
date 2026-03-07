@@ -1,134 +1,354 @@
-EcoTrack - Smart Waste Management System ♻️
+# ♻️ Smart Waste Segregation Dashboard
 
-EcoTrack is a full-stack AI-powered dashboard designed to modernize waste management for smart cities. It leverages machine learning to classify waste types from images and provides a role-based dashboard for Admins, Workers, and the Public to monitor waste levels, track collection routes, and view environmental impact stats.
+![Python](https://img.shields.io/badge/Python-3.10-blue?logo=python)
+![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Scikit--Learn-orange?logo=scikitlearn)
+![React](https://img.shields.io/badge/Frontend-React-blue?logo=react)
+![REST API](https://img.shields.io/badge/API-REST-green)
+![License](https://img.shields.io/badge/License-MIT-green)
 
-🚀 Features
+An **AI-powered waste segregation dashboard** that classifies waste into different categories and visualizes results through an interactive dashboard.
 
-🧠 AI Waste Classification
+This project helps improve **waste management efficiency** by automatically identifying waste types using machine learning and presenting insights through a web dashboard.
 
-Upload an image of waste to instantly identify its type (Plastic, Metal, Glass, Paper, Cardboard, Trash).
+---
 
-Provides confidence scores and disposal recommendations (e.g., "Rinse and Recycle").
+# 📌 Table of Contents
 
-Powered by a custom-trained TensorFlow/Keras model (MobileNetV2).
+- Overview  
+- Problem Statement  
+- Features  
+- Tech Stack  
+- Dataset  
+- Machine Learning Workflow  
+- Project Structure  
+- Installation Guide  
+- Running the Project  
+- Example Output  
+- Future Improvements  
+- Applications  
+- Author  
+- License  
 
-📊 Role-Based Dashboards
+---
 
-Admin: Full system overview, real-time bin monitoring map, predictive analytics, and user management.
+# 🌍 Overview
 
-Worker: "My Tasks" view with daily collection routes and status updates.
+Waste management is a major challenge in modern cities.
 
-Public: Personal contribution stats, community goals, and educational recycling tips.
+Manual waste segregation is:
 
-📈 Smart Analytics
+- Slow
+- Expensive
+- Error-prone
 
-Live Monitoring: Simulated IoT map showing bin fill levels (Normal, Nearing Full, Overflow).
+This project introduces an **AI-powered system** that automatically classifies waste and displays results on an interactive dashboard.
 
-Predictive Charts: Forecasts waste generation trends for the next 7 days.
+The system categorizes waste into:
 
-Impact Tracking: Calculates CO2 saved, trees saved, and energy conserved based on recycling data.
+- Organic Waste
+- Recyclable Waste
+- Hazardous Waste
 
-🛠️ Tech Stack
+Using machine learning, the system improves **waste sorting efficiency and sustainability**.
 
-Frontend: HTML5, CSS3, JavaScript (Chart.js for visualizations).
+---
 
-Backend: Python (Flask).
+# ❗ Problem Statement
 
-Database: MySQL (Stores user profiles and waste logs).
+Traditional waste management systems rely heavily on manual sorting.
 
-AI/ML: TensorFlow, Keras, NumPy, Pillow.
+This leads to:
 
-Authentication: Flask-Login, Bcrypt.
+- Improper waste segregation
+- Environmental pollution
+- Increased recycling costs
 
-⚙️ Installation & Setup
+This project uses **machine learning and data visualization** to automate waste classification and provide useful analytics.
 
-Prerequisites
+---
 
-Python 3.10+ installed.
+# ✨ Features
 
-MySQL Server installed and running.
+✔ Machine learning based waste classification  
+✔ Automatic segregation of waste types  
+✔ Interactive dashboard visualization  
+✔ Backend API integration  
+✔ Real-time analytics dashboard  
+✔ Modular and scalable architecture  
 
-Git (optional, for cloning).
+---
 
-Step 1: Clone the Repository
+# 🛠 Tech Stack
 
-git clone [https://github.com/yourusername/ecotrack.git](https://github.com/yourusername/ecotrack.git)
-cd ecotrack
+## Programming Languages
 
+- Python
+- JavaScript
 
-Step 2: Set Up Virtual Environment
+## Frontend
 
-# Windows (Command Prompt)
-python -m venv venv
-venv\Scripts\activate
+- React.js
+- HTML
+- CSS
 
-# Mac/Linux
-python3 -m venv venv
-source venv/bin/activate
+## Backend
 
+- Python
+- REST APIs
 
-Step 3: Install Dependencies
+## Machine Learning Libraries
 
-pip install flask flask-login flask-bcrypt flask-cors mysql-connector-python tensorflow pillow
+- Scikit-learn
+- Pandas
+- NumPy
 
+## Tools
 
-Step 4: Configure Database
+- Visual Studio Code
+- Git
+- GitHub
 
-Open MySQL Workbench.
+---
 
-Create a new schema named ecotrack.
+# 📊 Dataset
 
-Run the following SQL commands to create the tables:
+The dataset contains waste classification data used to train the machine learning model.
 
-CREATE TABLE users (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    username VARCHAR(100) NOT NULL UNIQUE,
-    password_hash VARCHAR(255) NOT NULL,
-    role ENUM('admin', 'worker', 'public') NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+### Waste Categories
 
-CREATE TABLE waste_logs (
-    id INT AUTO_INCREMENT PRIMARY KEY,
-    waste_type VARCHAR(50) NOT NULL,
-    confidence VARCHAR(10),
-    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
-);
+| Category | Description |
+|--------|-------------|
+| Organic Waste | Biodegradable waste such as food and plants |
+| Recyclable Waste | Materials that can be reused such as plastic, paper, and metal |
+| Hazardous Waste | Dangerous materials like chemicals and batteries |
 
+### Dataset Features
 
-Step 5: Update Configuration
+- Waste category labels
+- Waste type attributes
+- Classification input features
 
-Open app.py and find the get_db_connection function. Update the password field with your MySQL root password:
+---
 
-password="YOUR_MYSQL_PASSWORD" 
+# ⚙️ Machine Learning Workflow
 
+The project follows a machine learning pipeline:
 
-🚀 Running the App
+1️⃣ Data Collection  
+2️⃣ Data Preprocessing  
+3️⃣ Feature Engineering  
+4️⃣ Train-Test Split  
+5️⃣ Model Training  
+6️⃣ Model Evaluation  
+7️⃣ Waste Classification  
 
-Ensure your virtual environment is active ((venv)).
+---
 
-Run the Flask server:
+# 🤖 Machine Learning Models Used
 
-python app.py
+Algorithms evaluated:
 
+- Decision Tree
+- Random Forest
+- K-Nearest Neighbors
 
-Open your browser and go to:
-http://127.0.0.1:5000
+The model with the best performance was selected for waste classification.
 
-📸 Usage Guide
+---
 
-Sign Up: Create a new account. Choose "Admin" for full access.
+# 📈 Model Performance
 
-Dashboard: View the live stats. (Note: Stats update based on your database activity).
+After preprocessing and tuning:
 
-AI Classification: Go to the classification tab, upload an image of waste, and see the result.
+- Classification Accuracy: **~88–92%**
+- Dataset samples used for training
 
-Dark Mode: Click the moon icon in the top right to toggle themes.
+Evaluation metrics used:
 
-🤝 Contributing
+- Accuracy
+- Confusion Matrix
+- Cross Validation
 
-Contributions are welcome! Please fork the repository and submit a pull request.
+---
 
-📄 License
+# 📂 Project Structure
 
-This project is licensed under the MIT License.
+```
+Smart-waste-segeration-dashboard/
+
+│
+├── dataset/
+│   └── waste_data.csv
+│
+├── backend/
+│   └── waste_classifier.py
+│
+├── frontend/
+│   └── react_dashboard/
+│
+├── requirements.txt
+│
+└── README.md
+```
+
+---
+
+# 💻 Installation Guide
+
+Follow these steps to run the project.
+
+---
+
+## Step 1 — Install Python
+
+Download Python:
+
+https://www.python.org/downloads/
+
+Verify installation:
+
+```
+python --version
+```
+
+---
+
+## Step 2 — Install Node.js (for React frontend)
+
+Download Node.js:
+
+https://nodejs.org
+
+Verify installation:
+
+```
+node -v
+npm -v
+```
+
+---
+
+## Step 3 — Clone the Repository
+
+Open terminal and run:
+
+```
+git clone https://github.com/Satyamsin004/Smart-waste-segeration-dashboard
+```
+
+---
+
+## Step 4 — Open Project in VS Code
+
+Open **Visual Studio Code**
+
+Go to:
+
+```
+File → Open Folder
+```
+
+Select the project folder.
+
+---
+
+## Step 5 — Install Python Dependencies
+
+Inside the terminal run:
+
+```
+pip install -r requirements.txt
+```
+
+---
+
+## Step 6 — Install Frontend Dependencies
+
+Navigate to frontend folder:
+
+```
+cd frontend
+npm install
+```
+
+---
+
+# ▶️ Running the Project
+
+Start backend server:
+
+```
+python waste_classifier.py
+```
+
+Start React dashboard:
+
+```
+npm start
+```
+
+Open browser:
+
+```
+http://localhost:3000
+```
+
+---
+
+# 🧪 Example Output
+
+Example waste classification:
+
+Input:
+
+```
+Plastic bottle
+```
+
+Output:
+
+```
+Category: Recyclable Waste
+```
+
+The dashboard will visualize classification results and analytics.
+
+---
+
+# 🚀 Future Improvements
+
+- Add deep learning image classification
+- Integrate IoT smart bins
+- Deploy system to cloud platforms
+- Real-time waste monitoring system
+- Smart city integration
+
+---
+
+# 🌍 Applications
+
+- Smart city waste management
+- Recycling optimization systems
+- Environmental sustainability projects
+- Smart waste bins
+
+---
+
+# 👨‍💻 Author
+
+**Satyam Kumar**
+
+Computer Science and Design Engineering  
+Atria Institute of Technology
+
+GitHub  
+https://github.com/Satyamsin004
+
+LinkedIn  
+https://www.linkedin.com/in/satyam-kumar-020283248
+
+---
+
+# 📜 License
+
+This project is open source and available under the **MIT License**.
